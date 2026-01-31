@@ -14,7 +14,7 @@ class LibraryViewModel(
         if (name.isBlank()) return
 
         val category = BookEntity(
-            title = name,      // 🔥 INI YANG BENAR
+            title = name,
             isDeleted = false
         )
 
