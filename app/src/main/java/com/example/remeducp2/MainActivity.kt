@@ -39,6 +39,8 @@ class MainActivity : ComponentActivity() {
                 factory = LibraryViewModelFactory(repository)
             )
 
+            CategoryScreen(viewModel)
+
             Remeducp2Theme {
                 Surface(
                     modifier = Modifier.fillMaxSize()

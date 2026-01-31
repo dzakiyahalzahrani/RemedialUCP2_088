@@ -2,25 +2,30 @@ package com.example.remeducp2.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.remeducp2.data.repository.LibraryRepository
+import com.example.remeducp2.data.entity.BookEntity
+import com.example.remeducp2.data.repository.BookRepository
 import kotlinx.coroutines.launch
 
 class LibraryViewModel(
-    private val repository: LibraryRepository
+    private val repository: BookRepository
 ) : ViewModel() {
-
-    fun deleteCategory(categoryId: Int) {
-        viewModelScope.launch {
-            repository.deleteCategory(categoryId)
-        }
-    }
 
     fun addCategory(name: String) {
         if (name.isBlank()) return
 
+        val category = BookEntity(
+            title = name,      // 🔥 INI YANG BENAR
+            isDeleted = false
+        )
+
         viewModelScope.launch {
-            repository.insertCategory(name)
+            repository.insert(category)
         }
     }
 
+    fun deleteCategory(id: Int) {
+        viewModelScope.launch {
+            repository.softDelete(id)
+        }
+    }
 }

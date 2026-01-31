@@ -3,6 +3,7 @@ package com.example.remeducp2.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.remeducp2.data.entity.BookEntity
+import com.example.remeducp2.data.repository.BookRepository
 import kotlinx.coroutines.launch
 
 class CategoryViewModel(

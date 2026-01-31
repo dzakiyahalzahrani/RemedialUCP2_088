@@ -22,6 +22,7 @@ import com.example.remeducp2.viewmodel.LibraryViewModel
 
 @Composable
 fun CategoryScreen(viewModel: LibraryViewModel) {
+
     var categoryName by remember { mutableStateOf("") }
     var deleteId by remember { mutableStateOf("") }
 
@@ -37,14 +38,13 @@ fun CategoryScreen(viewModel: LibraryViewModel) {
             style = MaterialTheme.typography.titleLarge
         )
 
-
+        // INPUT TAMBAH
         OutlinedTextField(
             value = categoryName,
             onValueChange = { categoryName = it },
             label = { Text("Nama Kategori") },
             modifier = Modifier.fillMaxWidth()
         )
-
 
         Button(
             onClick = {
@@ -58,14 +58,13 @@ fun CategoryScreen(viewModel: LibraryViewModel) {
 
         Divider()
 
-
+        // INPUT HAPUS
         OutlinedTextField(
             value = deleteId,
             onValueChange = { deleteId = it },
             label = { Text("ID Kategori yang dihapus") },
             modifier = Modifier.fillMaxWidth()
         )
-
 
         Button(
             onClick = {
@@ -74,7 +73,9 @@ fun CategoryScreen(viewModel: LibraryViewModel) {
                 }
                 deleteId = ""
             },
-            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = MaterialTheme.colorScheme.error
+            ),
             modifier = Modifier.fillMaxWidth()
         ) {
             Text("Hapus Kategori")
